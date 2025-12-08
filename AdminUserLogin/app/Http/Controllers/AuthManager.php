@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthManager extends Controller
 {
@@ -73,4 +75,42 @@ class AuthManager extends Controller
         Auth::logout();
         return redirect(route('login'))->with("success","Logged out successfully");
     }
+
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    // 2) Handle callback from Google
+    public function handleGoogleCallback()
+    {
+        try {
+            $googleUser = Socialite::driver('google')->user();
+
+            // Find existing user OR create new one
+            $user = User::where('email', $googleUser->getEmail())->first();
+
+            if (! $user) {
+                $user = User::create([
+                    'name'              => $googleUser->getName(),
+                    'email'             => $googleUser->getEmail(),
+                    'password'          => bcrypt(Str::random(16)), // random password
+                    'email_verified_at' => now(), // optional
+                ]);
+            }
+
+            // Log the user in
+            Auth::login($user);
+
+            return redirect()->route('welcome'); // or home page
+
+        } catch (\Exception $e) {
+            // You can dd($e->getMessage()) while testing
+            return redirect()->route('login')->with('error', 'Something went wrong with Google login.');
+        }
+    }
+
+
+
 }

@@ -25,6 +25,10 @@
                             <button class="btn btn-link nav-link" type="submit">Logout</button>
                         </form>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('profile.edit') }}">Profile</a>
+                    </li>
             @endauth
 
             </ul>

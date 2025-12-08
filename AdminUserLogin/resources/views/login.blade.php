@@ -35,6 +35,15 @@
                 @endif
             </div>
 
+            <hr>
+
+            <div class="text-center mt-3">
+                <a href="{{ route('auth.google.redirect') }}" class="btn btn-danger w-100">
+                    <i class="fab fa-google me-2"></i> Login with Google
+                </a>
+            </div>
+
+
             <div class="mb-3">
                 <button type="submit" class="btn btn-primary">Submit</button>
             </div>
