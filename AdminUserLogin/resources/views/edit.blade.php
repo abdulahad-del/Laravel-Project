@@ -4,7 +4,7 @@
     <div class="container mt-4">
         <h2>My Profile</h2>
 
-        <form action="{{ route('profile.update') }}" method="POST">
+        <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             {{-- Name (pre-populated, editable) --}}
@@ -29,6 +29,22 @@
                     disabled
                 >
             </div>
+
+            @if($user->profile_image)
+                <div class="mb-3">
+                    <p>Current Profile Image:</p>
+                    <img src="{{ asset('storage/' . $user->profile_image) }}"
+                         alt="Profile Image"
+                         style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%;">
+                </div>
+            @endif
+
+
+            <div class="mb-3">
+                <label class="form-label">Profile Image</label>
+                <input type="file" name="profile_image" class="form-control" accept="image/*">
+            </div>
+
 
             {{-- Phone --}}
             <div class="mb-3">

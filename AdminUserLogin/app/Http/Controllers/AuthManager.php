@@ -111,6 +111,4 @@ class AuthManager extends Controller
         }
     }
 
-
-
 }

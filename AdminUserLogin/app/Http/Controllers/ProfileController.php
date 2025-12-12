@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -27,16 +28,30 @@ class ProfileController extends Controller
             'address' => 'nullable|string|max:255',
             'city'    => 'nullable|string|max:100',
             'country' => 'nullable|string|max:100',
+            'profile_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048', // max ~2MB
+
         ]);
 
         // 2) Update user fields
         $user->name    = $request->name;
-        // email we keep as is OR update if you allow
-        // $user->email = $request->email;
         $user->phone   = $request->phone;
         $user->address = $request->address;
         $user->city    = $request->city;
         $user->country = $request->country;
+
+        if ($request->hasFile('profile_image')) {
+
+            // (Optional) Delete old image if exists
+            if ($user->profile_image && Storage::disk('public')->exists($user->profile_image)) {
+                Storage::disk('public')->delete($user->profile_image);
+            }
+
+            // Store new image in storage/app/public/profile_images
+            $path = $request->file('profile_image')->store('profile_images', 'public');
+
+            // Save path in DB
+            $user->profile_image = $path;
+        }
 
         // 3) Save in database
         $user->save();
