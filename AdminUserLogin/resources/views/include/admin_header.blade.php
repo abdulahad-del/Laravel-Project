@@ -15,6 +15,10 @@
                         </form>
                     </li>
 
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.users.index') }}">All Users</a>
+                </li>
+
 
             </ul>
         </div>
